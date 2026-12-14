@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Course: what's next?",
+      "type": "shell",
+      "command": "uv run python tools/course.py next",
+      "problemMatcher": []
+    },
+    {
+      "label": "Course: check the exercise of the open file",
+      "type": "shell",
+      "command": "uv run pytest \"${fileDirname}\" -v",
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "Course: progress (runs every exercise)",
+      "type": "shell",
+      "command": "uv run python tools/course.py status",
+      "problemMatcher": []
+    },
+    {
+      "label": "Course: lint my code",
+      "type": "shell",
+      "command": "uv run python tools/course.py lint",
+      "problemMatcher": []
+    }
+  ]
+}

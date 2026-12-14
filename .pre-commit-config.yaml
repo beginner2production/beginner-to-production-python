@@ -1,0 +1,27 @@
+# Pre-commit catches problems *before* they become a commit.
+# Install once per clone with:  uv run pre-commit install
+# Run on everything manually with:  uv run pre-commit run --all-files
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      # `exercises/` dirs contain intentionally-broken/incomplete starter
+      # code (that's the exercise). Auto-fixing them on commit would just
+      # solve the exercise for you -- so lint/format everything EXCEPT
+      # exercise starters. Your own work (project/, solutions you write)
+      # still gets the full treatment.
+      - id: ruff-check
+        args: [--fix]
+        exclude: ^phases/[^/]+/exercises/
+      - id: ruff-format
+        exclude: ^phases/[^/]+/exercises/
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+      - id: check-merge-conflict

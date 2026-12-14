@@ -1,0 +1,101 @@
+[project]
+name = "beginner-to-production-python"
+version = "1.0.0"
+description = "Beginner to Production Python (free edition): Phases 00-01 of a hands-on, test-graded Python course."
+readme = "README.md"
+authors = [
+    { name = "Beginner to Production Python" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+# This repo is a course, not a library -- don't build/install it as a package.
+# Services you build later (Taskboard, your capstone) get their own
+# pyproject.toml when they need to be deployed (Phase 08).
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "alembic>=1.13",
+    "fastapi>=0.115",
+    "httpx2>=2.9",
+    "hypothesis>=6",
+    "ipython>=9.18.1",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "prometheus-client>=0.21",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "pyjwt>=2.8",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pyyaml>=6",
+    "ruff>=0.17.6",
+    "sqlalchemy>=2.0",
+    "uvicorn>=0.30",
+]
+
+# ---------------------------------------------------------------------------
+# Tooling config -- these are the exact knobs you'll find in real production
+# Python repos. Phase 00 explains what each section does.
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["phases"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+# Reference solutions (and the service copies inside them) are run by their
+# own commands, never as part of the course's test run.
+norecursedirs = [".*", "solutions", "mutants", "node_modules", ".venv", "build", "dist"]
+markers = [
+    "exercise: an auto-graded course exercise test",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["phases"]
+omit = ["*/solutions/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Exercise STARTERS (phases/*/exercises/) are intentionally broken/incomplete
+# -- that's the exercise. Excluding them from the blanket `ruff check .` /
+# `ruff format .` sweep means the course's own tooling-quality gate reflects
+# finished work (solutions, tools/, your own project/ code), not your
+# in-progress fixes. The one exception is Phase 00's exercise, which checks
+# ruff/mypy on its target file DIRECTLY (bypassing this exclude on purpose --
+# that's the whole point of that exercise). Exercise SOLUTIONS are likewise
+# excluded (students aren't graded on the reference answers). `*.md` is
+# excluded too: ruff can format Python fenced code blocks inside Markdown,
+# but lesson code samples use aligned comments on purpose for readability --
+# a docs/prose choice, not a code quality issue.
+extend-exclude = ["*/solutions/*", "*/exercises/*", "*.md"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort (import sorting)
+    "UP",  # pyupgrade (modern syntax)
+    "B",   # bugbear (common bug patterns)
+    "C4",  # comprehension simplifications
+    "SIM", # simplification suggestions
+]
+ignore = ["E501"]  # line length is handled by the formatter, not the linter
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+exclude = ["solutions/", "exercises/"]
+warn_unused_ignores = true
